@@ -5,6 +5,17 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.4.1] - 2026-12-22
+
+### Changed
+- Merged upstream 1.3.1 to 1.3.4 into the Geuder fork: the security upgrades of
+  the MCP SDK and `zod`, the `cross-spawn` update and the self-signed TLS fix.
+
+### Notes
+- `NKS_OSTICKET_REJECT_UNAUTHORIZED=false` had no effect in 1.4.0. It now turns
+  off certificate validation for the whole MCP process, so remove it unless the
+  server really uses an untrusted certificate.
+
 ## [1.4.0] - 2026-11-10
 
 ### Changed
@@ -12,6 +23,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   3.75 MB as MCP image content (plus the metadata as text), so the model sees
   the screenshot instead of a base64 string. Other files and larger images
   still come back as base64 JSON.
+
+## [1.3.4] - 2026-12-10
+
+### Added
+- `mcpName` and `server.json` for the official MCP Registry, and a CI job that publishes the release there after npm. No runtime changes besides the version.
+
+## [1.3.3] - 2026-12-07
+
+### Added
+- Published on npm as `@nks-hub/osticket-mcp`; run it with `npx -y @nks-hub/osticket-mcp`.
+- CI builds every push and publishes tagged releases to npm with provenance.
+
+## [1.3.2] - 2026-11-24
+
+### Fixed
+- `NKS_OSTICKET_REJECT_UNAUTHORIZED=false` now accepts a self-signed
+  certificate. Node's `fetch` ignored the `https.Agent` the client passed it,
+  so the setting had no effect. Certificate validation stays on by default.
+
+## [1.3.1] - 2026-11-24
+
+### Security
+- Upgraded `@modelcontextprotocol/sdk` to 1.32 and `zod` to 4.6, which fixes
+  the advisories reported against the SDK, zod and their transitive
+  dependencies (`hono`, `@hono/node-server`, `body-parser`, `qs`,
+  `proxy-addr`, `fast-uri`, `ip-address`). Tool names and inputs are unchanged.
 
 ## [1.3.0] - 2026-10-30
 

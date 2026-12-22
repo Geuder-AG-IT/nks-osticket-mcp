@@ -1,6 +1,6 @@
 # NKS osTicket MCP
 
-[![Version](https://img.shields.io/badge/version-1.3.0-orange.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.4.1-orange.svg)](CHANGELOG.md)
 [![Node.js](https://img.shields.io/badge/Node.js-18+-339933.svg?logo=node.js&logoColor=white)](#requirements)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6.svg?logo=typescript&logoColor=white)](tsconfig.json)
 [![MCP](https://img.shields.io/badge/MCP-stdio-111827.svg)](https://modelcontextprotocol.io/)
@@ -30,8 +30,10 @@ It talks to the companion [NKS osTicket API plugin](https://github.com/nks-hub/n
 
 ## Installation
 
+Build this fork from source. The npm package `@nks-hub/osticket-mcp` is the upstream version and returns image attachments as base64 only.
+
 ```bash
-git clone https://github.com/nks-hub/nks-osticket-mcp.git
+git clone https://github.com/Geuder-AG-IT/nks-osticket-mcp.git
 cd nks-osticket-mcp
 npm install
 npm run build
@@ -91,6 +93,12 @@ Add to your MCP server configuration:
 
 `attachments` on `osticket_reply_ticket` is a list of `{ "path": "C:/tmp/screenshot.jpg" }`, optionally with `name` and `type`. The server reads each file from its own disk, guesses the MIME type from the extension (jpg, png, gif, webp, pdf, txt, otherwise `application/octet-stream`) and sends it base64-encoded. Attaching files needs plugin 1.3.0 or later; osTicket's maximum file size setting caps each file.
 
+## Glama listing
+
+[nks-hub/nks-osticket-mcp on Glama](https://glama.ai/mcp/servers/nks-hub/nks-osticket-mcp) lists the server's tools and shows its quality score, so you can check what it offers before installing it.
+
+[![nks-hub/nks-osticket-mcp MCP server](https://glama.ai/mcp/servers/nks-hub/nks-osticket-mcp/badges/score.svg)](https://glama.ai/mcp/servers/nks-hub/nks-osticket-mcp)
+
 ## Development
 
 ```bash
@@ -101,6 +109,12 @@ npm start            # run the compiled server
 ```
 
 The project has no automated test suite yet; `npm run type-check` and `npm run build` are the checks. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+
+### MCP Registry
+
+`server.json` describes this server for the [MCP Registry](https://registry.modelcontextprotocol.io). The `registry` job in `.github/workflows/build.yml` publishes it after the npm release of a `v*` tag and stops if the tag, the `package.json` version and both versions in `server.json` differ.
+
+At the next release, bump the version in `package.json` and both `version` fields in `server.json` together. npm versions up to and including 1.3.3 were published without `mcpName`, so the registry cannot verify them and they cannot be registered.
 
 ## Contributing
 
@@ -116,10 +130,15 @@ Contributions are welcome! For major changes, please open an issue first.
 
 - 📧 **Email:** dev@nks-hub.cz
 - 🐛 **Bug reports:** [GitHub Issues](https://github.com/nks-hub/nks-osticket-mcp/issues)
+- ⭐ **Stars:** if you use NKS osTicket MCP, a star on GitHub helps other people find it.
 
 ## License
 
 MIT License — see [LICENSE](LICENSE) for details.
+
+## Star history
+
+[![Star History Chart](https://api.star-history.com/svg?repos=nks-hub/nks-osticket-mcp&type=Date)](https://www.star-history.com/?repos=nks-hub%2Fnks-osticket-mcp&type=date)
 
 ---
 
